@@ -1,0 +1,328 @@
+
+/* The room, glass, and foliage are all CSS. */
+* { box-sizing:border-box }
+:root { --ink:#16201b; --x:13.5%; --y:15%; --mono:"Cascadia Mono",Consolas,monospace }
+html {  scrollbar-width:none }
+body { margin:0; color:var(--ink); background:#f8faf5; font:16px Arial, sans-serif }
+a { color:inherit; text-decoration:none }
+:focus-visible { outline:3px solid #649326; outline-offset:6px }
+.room, .pane, .garden { position:fixed; inset:0; pointer-events:none; overflow:hidden }
+.room { background:#c2cac6 }
+.wall { position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 55% 70% at 68% 30%, white 15%, #fffffbad 48%, transparent 96%),
+    linear-gradient(157deg,#bec6bf 0%,#eef3ed 24%,#fbfcf6 60%,#d0d9d1 100%);
+  box-shadow:inset 0 0 5vw #3b463a33;
+}
+.wall::before { content:""; position:absolute; inset:var(--y) var(--x);
+  box-shadow:inset 0 0 2.6vw #5b665c1f,0 0 .35vw #39423535;
+  background:radial-gradient(ellipse 75% 100% at 70% 43%,#fff 30%,#fbfcf7 68%,#e4ebe4 100%) }
+.ceiling,.floor,.side,.rays,.caustic { position:absolute; inset:0 }
+.ceiling { clip-path:polygon(0 0,100% 0,86.5% 15%,13.5% 15%);
+  background:linear-gradient(115deg,#7386843b,transparent 44%,#fff9 70%),
+    linear-gradient(#a4aea9,#d3dcd9 11%,#f3f6f1 15%) }
+.side { clip-path:polygon(0 0,13.5% 15%,13.5% 85%,0 100%);
+  background:linear-gradient(120deg,#303d34aa,transparent 24%),
+    linear-gradient(90deg,#8a9991,#d7dfd9 10%,#bfcac4 13.5%) }
+.east { transform:scaleX(-1); background:linear-gradient(50deg,#6c7e77ab,transparent 27%),linear-gradient(90deg,#d1d9d5,#f9fcf8 10%,#dee6df 13.5%) }
+.floor { clip-path:polygon(0 100%,13.5% 85%,86.5% 85%,100% 100%);
+  background:radial-gradient(ellipse 36% 12% at 43% 86%,#5c655d3d,transparent 85%),
+    linear-gradient(123deg,#87968b42 33%,transparent 38% 61%,#acb9b44f 62%),
+    linear-gradient(0deg,#e6eceb,#fff 10%,#d6ded8 15%);
+}
+.rays { background:linear-gradient(122deg,transparent 32%,#fffdebb0 33%,#fffefa70 37%,transparent 38% 40%,#fffefa94 41% 60%,transparent 61%);
+  filter:blur(.65vw) }
+.caustic { background:radial-gradient(ellipse 29% 18% at 72% 15%,white 3%,#fffff2ad 25%,transparent 92%),
+  radial-gradient(ellipse 32% 17% at 28% 84%,#fffef5e6,transparent 90%) }
+/* Foliage: each branch uses one local coordinate system. */
+.garden { z-index:3 }
+.plant { position:absolute; top:0; height:100%; left:0; width:min(27vw,49vh); container-type:size;
+  filter:drop-shadow(1vw 2.4vh 1.2vh #27381642) }
+.plant.r { left:auto; right:0; transform:scaleX(-1) }
+.branch { position:absolute; inset:0; color:#5e6d34 }
+.twig,.leaf { position:absolute; left:var(--x); top:var(--y); display:block; transform-origin:0 50%; translate:0 -50%;
+  rotate:var(--a) }
+.twig { width:var(--l); height:var(--w); background:linear-gradient(#8b944d,#3c501f 45%,#192914); border-radius:40% }
+.branch:nth-child(3n) { filter:hue-rotate(13deg) }
+.branch:nth-child(2n) { filter:hue-rotate(-5deg) }
+.branch.near { filter:blur(.23vmin) brightness(.67) }
+.branch.far { filter:blur(.14vmin) saturate(.8); opacity:.86 }
+/* Typography and navigation sit behind the glass. */
+header { position:fixed; left:19%; right:19%; top:21%; display:flex; align-items:center; justify-content:space-between;
+ z-index:2; font-size:clamp(13px,1vw,19px); font-weight:bold; letter-spacing:-.025em }
+.home { display:flex; align-items:center; gap:12px }
+.mark { width:28px; height:21px; transform:skewX(-26deg); background:linear-gradient(90deg,currentColor 26%,transparent 26% 37%,currentColor 37% 63%,transparent 63% 74%, currentColor 74%);
+  clip-path:polygon(0 0,100% 0,100% 62%,70% 62%,70% 81%,32% 81%,32% 100%,0 100%) }
+nav { display:flex; gap:2.4em }
+nav a,.home { padding-block:10px }
+nav a:hover,.home:hover { color:#527625 }
+section { height:100dvh; scroll-snap-align:start; position:relative; display:grid; place-items:center; text-align:center }
+.inner { width:64%; position:relative }
+h1,h2,p { margin:0 }
+h1 { font-family:"Arial Black",Arial,sans-serif; font-weight:1000; line-height:1;
+ color:#141c18
+  }
+.identity { transform:translateY(-1.3vh) }
+.role { font:500 clamp(10px,.92vw,17px) var(--mono); text-transform:uppercase; letter-spacing:.19em; margin-top:3.2vh }
+.role span { color:#658241; margin:0 1em }
+.action { position:absolute; bottom:22%; left:50%; translate:-50% 50%; display:inline-flex; align-items:center; gap:1.2em;
+ padding:1.1em 1.65em; background:var(--ink); color:#fff; border-radius:4em;
+ font-weight:600; font-size:clamp(12px,.95vw,18px); white-space:nowrap; transition:.25s; box-shadow:0 .6em 1.1em #23382129 }
+.action:hover { transform:translateY(-3px); background:#32492b }
+.arrow { width:.75em; height:1em; position:relative; display:inline-block }
+.arrow::after { content:""; position:absolute; inset:auto 8% 4%; aspect-ratio:1; border:solid currentColor; border-width:0 1.6px 1.6px 0; rotate:45deg }
+.arrow::before { content:""; position:absolute; left:50%; translate:-50%; width:1.6px; height:100%; background:currentColor }
+.up { rotate:180deg }
+h2 { font-size:clamp(30px,min(5.6vw,9vh),106px); letter-spacing:-.065em; line-height:1.02; margin-bottom:3vh }
+.copy { max-width:39em; line-height:1.55; font-size:clamp(15px,min(1.35vw,2.7vh),26px); margin:auto; color:#364536 }
+details { border-top:1px solid #aab2a9; text-align:left; width:min(51vw,88vh); margin:auto }
+details:last-child { border-bottom:1px solid #aab2a9 }
+summary { list-style:none; cursor:pointer; padding:1.65vh 0; font-size:clamp(15px,min(1.6vw,3vh),31px); font-weight:600; letter-spacing:-.03em }
+summary::after { content:"+"; float:right; color:#587b27 }
+details[open] summary::after { content:"−" }
+details p { font-size:clamp(13px,min(1.1vw,2vh),20px); line-height:1.45; padding-bottom:1.7vh; max-width:96% }
+.light {
+  position: absolute;
+
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+
+  --beam: linear-gradient(90deg,
+    transparent 24%, #2900ff5e 29%, #002aff 35%, #007fff 39%,
+    #00ffe5 43%, #12ff52 49%, #cbff00 53%, #ffaf00 56%,
+    #ff1b00 60%, #ff0000 65%, #e8000055 71%, transparent 77%);
+}
+.right { scale: -1 1 }
+.lower { scale: 1 -1 }
+.lower.right { scale: -1 -1 }
+.prism {
+  position: absolute; inset: 0;
+  transform: rotate(56deg);
+  background:
+    radial-gradient(ellipse 23% 32% at 37% 49%, #082aff61, transparent 82%),
+    radial-gradient(ellipse 17% 27% at 49% 50%, #00ff802f, transparent 85%),
+    radial-gradient(ellipse 23% 33% at 63% 50%, #ff090051, transparent 82%);
+  background-blend-mode: screen;
+}
+.prism::before, .prism::after, .prism i, .prism i::after {
+  content: ""; position: absolute; inset: 0;
+  mix-blend-mode: screen;
+}
+/* Three overlapping pools of scattered light. */
+.prism::before {
+  background:
+    radial-gradient(ellipse 13% 12% at 36% 51%, #0015ffb8, #0126ff77 38%, transparent 90%),
+    radial-gradient(ellipse 11% 16% at 47% 52%, #00ff52bf, #00ff6d56 47%, transparent 91%),
+    radial-gradient(ellipse 13% 13% at 62% 52%, #ff0000c5, #ff07006b 42%, transparent 89%);
+  background-blend-mode: screen;
+  transform: skewX(-24deg);
+  filter: blur(.63vmin);
+}
+/* Only a narrow part of a large ellipse is lit, creating the curved edge. */
+.prism::after {
+  background: radial-gradient(ellipse 160% 315% at 50% 362%,
+    transparent 95%, #fff3 97%, #fffc 99%, white 99.7%, #fff4 100.5%, transparent 102%);
+  mask: linear-gradient(90deg, transparent 35%, black 44%, transparent 56%);
+  opacity: .29;
+}
+.prism i {
+  background: var(--beam);
+  mask: radial-gradient(ellipse 160% 315% at 50% 362%,
+    transparent 95.4%, #0003 96.5%, #0009 98.6%, black 99.7%, #0006 100.5%, transparent 101%);
+}
+.prism i::after {
+  background: var(--beam);
+  mask: radial-gradient(ellipse 101% 196% at 48% 244%,
+    transparent 98.8%, black 99.9%, transparent 100.6%);
+}
+.plant.base { scale:1 -1 }
+.pane { z-index:4; margin:1.35vmin; border-radius:2vmin; border:1px solid #ffffffc9;
+  box-shadow:inset .2vmin .2vmin .35vmin #fff8,inset -.2vmin -.25vmin .5vmin #14252a40,0 .35vmin 1vmin #2736292b;
+  background:linear-gradient(125deg,#ffffff12 8%,#fff2 18%,#ffffff05 18.1% 20%,#fff1 20.1% 24%,transparent 24.1% 73%,#fff2 73.2%,#ffffff08 93%) }
+.light { mix-blend-mode:multiply }
+.pane::after {content:""; position:absolute; inset:.48vmin; border:1px solid #ffffff73; border-radius:1.55vmin }
+h1 {font-size:min(13.35vw,22vh)}
+.light { opacity:.48; width:min(25vw,39vh); left:12.6%; top:25% }
+.right { left:87.4% }
+.lower { top:75% }
+header { font-size:clamp(14px,1.1vw,20px) }
+@media (max-aspect-ratio: 6/5) {
+
+
+  .plant { width:31vw }
+  .light { top:32%; width:37vw }
+  .lower { top:68% }
+  .action { bottom:26% }
+  header { top:22%; left:16%;right:16% }
+  .inner { width:70% }
+  details { width:64vw }
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .plant { width:35vw }
+  .plant.base { width:33vw }
+  .wall::before { inset:15% 7% }
+  .side { clip-path:polygon(0 0,7% 15%,7% 85%,0 100%) }
+  .floor { clip-path:polygon(0 100%,7% 85%,93% 85%,100% 100%) }
+  .ceiling { clip-path:polygon(0 0,100% 0,93% 15%,7% 15%) }
+  .light { left:10%; width:44vw }
+  .right { left:90% }
+  header { font-size:12px; left:16%; right:16%; top:21% }
+  .home { gap:7px }
+  .mark { width:18px; height:16px }
+  nav { gap:1.3em }
+  h1 { font-size:18vw; letter-spacing:-.057em }
+  .inner { width:77% }
+  .role { font-size:clamp(8px,2.25vw,11px); letter-spacing:.08em; margin-top:2.3vh }
+  .role span {margin:0 .55em}
+  .copy { width:84%; font-size:clamp(13px,3.6vw,17px) }
+  summary { font-size:14px }
+  .action { bottom:22% }
+}
+@media (max-height:540px) {
+  header { top:17%;font-size:12px }
+  .role { font-size:9px }
+  .action { bottom:19%; padding:.7em 1.2em }
+  h2 { font-size:6vh; margin-bottom:1.5vh }
+  summary { padding:1vh 0; font-size:13px }
+  .copy,details p { font-size:12px; line-height:1.25 }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  .light,.prism,.lower .prism { animation:none }
+}
+/* The window catches the high light on its top edge. */
+.pane::before {
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 13% .55% at 79% .6%,white,transparent),
+    radial-gradient(ellipse 1.1% 10% at 79% .6%,#fffffff5,transparent),
+    radial-gradient(ellipse 17% 31% at 79% 0%,#fffffff0 0%,#ffffebb5 23%,#fffce647 55%,transparent),
+    linear-gradient(124deg,transparent 56%,#fffde71a 56.1%,#fffefa4a 58%,transparent 61%);
+}
+h1 span { margin-left:.038em }
+.garden { filter:saturate(.9) }
+@media (max-width:440px) {
+  header { font-size:11px; left:16%;right:16%; top:23% }
+  .home {gap:5px}
+  nav {gap:1em}
+  .mark {width:16px; height:14px}
+  .role { letter-spacing:.07em }
+  details {width:66vw}
+}
+@media (max-height:650px) and (max-width:480px) {
+  #work h2 { font-size:25px; margin-bottom:1.6vh }
+  details p { font-size:12px; line-height:1.3 }
+  summary { padding:1.25vh 0 }
+  header {top:21%}
+}
+/* The window is high on the right. All projections use the same 2:3 slope. */
+.wall::before {
+  background:
+    linear-gradient(124deg,#b6c3c366 0 20%,#cdd5d34a 21% 26%,transparent 27% 74%,#b2c1c22e 75%),
+    radial-gradient(ellipse 80% 105% at 68% 32%,#fff 25%,#fffef6 65%,#d6dfda);
+  box-shadow:inset 0 0 2.7vw #41574122,0 0 .4vw #34423c35;
+}
+.rays {
+  background:linear-gradient(124deg,transparent 0 24%,#fffdf560 25% 28%,transparent 29% 32%,#fffff580 33%,#fffcec36 57%,transparent 58% 67%,#fffff856 68% 70%,transparent 71%);
+  filter:blur(.44vw)
+}
+.caustic {
+  background:radial-gradient(ellipse 26% 24% at 73% 15%,white 4%,#ffffedb3 32%,transparent 88%),
+    radial-gradient(ellipse 29% 15% at 29% 83%,#fffdebad,transparent 85%)
+}
+.floor {background:
+  linear-gradient(124deg,#6679775c 23%,transparent 24% 30%,#8e9b9630 31% 33%,transparent 34% 60%,#6377714a 61%),
+  linear-gradient(0deg,#f9faf4,#fffffb 11%,#b9c5c0 15%)}
+/* The face and the extrusion have different materials. Small offsets
+   form the thickness. The broad, displaced silhouette falls on the wall. */
+h1 {
+  position:relative; isolation:isolate;
+  color:#19201b;
+  letter-spacing:-.035em; padding-right:.035em;
+  text-shadow:
+    -.002em .004em #363f38,
+    -.004em .009em #282f2a,
+    -.006em .014em #212a24,
+    -.008em .019em #19231d,
+    -.010em .024em #161f19,
+    -.012em .029em #131b16,
+    -.014em .034em #0d1410,
+    -.016em .039em #0a110d,
+    -.018em .044em #090e0a,
+    -.022em .052em .013em #111a1452,
+    -.033em .069em .032em #19201833,
+    -.060em .100em .032em #1f281e32,
+    -.104em .156em .028em #2531295e,
+    -.120em .18em .105em #25362922;
+}
+h1::before {
+  content:attr(data-face) / ""; position:absolute; inset:0;
+  letter-spacing:inherit; padding-right:inherit;
+  background:linear-gradient(124deg,#131d18 19%,#27332b 55%,#3b453a 75%,#232f26 95%);
+  color:transparent; background-clip:text; text-shadow:none;
+  -webkit-text-stroke:.002em #f9ffe75c;
+}
+h1 span {margin-left:0}
+.action {box-shadow:-.11em .165em .13em #14221930,-.39em .585em .26em #172c2030}
+.role {margin-top:4.1vh}
+.plant {filter:none; --sx:1; --sy:1}
+.plant.r {--sx:-1}
+.plant.base {--sy:-1}
+.garden {
+  filter:drop-shadow(-.36vmin .54vmin .4vmin #192a1733)
+         drop-shadow(-2.6vmin 3.9vmin .85vmin #283f2547);
+}
+.branch.near {filter:blur(.09vmin) brightness(.82)}
+.branch.far {filter:blur(.09vmin) saturate(.82);opacity:.92}
+/* The sign of the leaf normal controls which half catches the light.
+   The orientation accounts for mirrored vines on the right and bottom. */
+.leaf {
+  --tilt:calc(.555 * var(--sx) * sin(var(--a)) + .832 * var(--sy) * cos(var(--a)));
+  --lit:calc(.5 + .5 * var(--tilt));
+  --low:#0a291b; --mid:#376528; --high:#a6bf50; --vein:#e4f795;
+  width:var(--s); aspect-ratio:var(--ratio);
+  opacity:calc(.74 + .26 * var(--b));
+}
+.leaf:nth-child(3n) {--low:#112f14; --mid:#557622; --high:#c4d849}
+.leaf:nth-child(5n) {--low:#0d281d; --mid:#255036; --high:#7aaa47}
+.leaf:nth-child(7n) {--mid:#688426; --high:#d1e660}
+.leaf::before {
+  content:""; position:absolute; left:0; top:48.5%; width:22%; height:3%;
+  background:linear-gradient(#cee27f,#36491c)
+}
+.blade {
+  position:absolute; inset:0 0 0 13%;
+  clip-path:polygon(0 50%,6% 21%,25% 4%,40% 1%,65% 11%,100% 50%,75% 71%,50% 97%,26% 99%,8% 80%);
+  clip-path:shape(from 0% 50%,curve to 35% 1% with 4% 14% / 17% -2%,curve to 100% 49% with 66% 3% / 73% 37%,curve to 34% 98% with 77% 52% / 65% 100%,curve to 0% 50% with 12% 98% / 4% 75%,close);
+  background:
+    linear-gradient(176deg,#f6ff9c5c,transparent 24%,#182a0b44 83%,#e1f58640),
+    radial-gradient(ellipse 78% 101% at 62% 35%,var(--high),var(--mid) 52%,var(--low) 100%);
+}
+.leaf:nth-child(3n) .blade {
+  clip-path:shape(from 0% 50%,curve to 28% 2% with -1% 21% / 10% 4%,curve to 100% 36% with 54% -4% / 77% 41%,curve to 37% 95% with 73% 62% / 70% 99%,curve to 0% 50% with 12% 94% / 1% 79%,close)
+}
+.leaf:nth-child(5n) .blade {
+  clip-path:shape(from 0% 50%,curve to 32% 3% with 6% 15% / 15% 4%,curve to 100% 60% with 63% 2% / 74% 36%,curve to 45% 95% with 82% 58% / 63% 94%,curve to 0% 50% with 17% 100% / 7% 69%,close)
+}
+/* Curved lateral veins, finer branching veins and folded lamina. */
+.blade::before,.blade::after {
+  content:""; position:absolute; inset:0 0 50%;
+  --light:var(--lit);
+  background:
+    linear-gradient(0deg,#f4ffb2bc 0%,#d1eb8c8f 1.9%,#20351245 4%,transparent 8%),
+    repeating-radial-gradient(ellipse 107% 325% at -32% -166%,transparent 0 7.6%,#17261135 8.8%,#ebffaf47 10.1%,#efffbd11 11.5%,transparent 12.6%),
+    repeating-linear-gradient(16deg,transparent 0 3%,#f5ffb611 4.2%,transparent 5.5%),
+    radial-gradient(ellipse 41% 75% at 39% 39%,rgb(240 255 210 / calc(.24 * var(--light))),transparent),
+    linear-gradient(100deg,#162b1177,transparent 34%,#ffffff0a 72%,#fff68b88),
+    linear-gradient(rgb(0 28 19 / calc(.6 - .57 * var(--light))),rgb(5 28 11 / calc(.68 - .46 * var(--light))));
+}
+.blade::after {inset:50% 0 0; transform:scaleY(-1); --light:calc(1 - var(--lit))}
+
+/* Softer secondary veins on younger leaves. */
+.leaf:nth-child(4n) .blade::before {background-size:100% 100%,87% 131%,auto,auto,auto,auto}
+.leaf:nth-child(3n) .blade::after {background-size:100% 100%,92% 145%,auto,auto,auto,auto}
+.leaf:nth-child(5n) .blade { transform:skewY(2deg) }
+.leaf:nth-child(3n) .blade { transform:skewY(-3deg) }
+@media(max-width:700px) and (orientation:portrait) {
+  h1 {font-size:17.1vw}
+}

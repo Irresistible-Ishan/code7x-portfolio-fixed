@@ -12,6 +12,195 @@
 	<link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/fixedsys-excelsior">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* CODE7X — V2 portal. Everything is scoped to this one link. */
+#c7-portal {
+  all: unset;
+  position: fixed;
+  left: calc(env(safe-area-inset-left, 0px) + 2.3em);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 2.1em);
+  z-index: 9;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 15.6em;
+  height: 5.5em;
+  font-size: clamp(11px, 1.23vw, 15px);
+  border-radius: 50%;
+  cursor: pointer;
+  color: #fff;
+  background: #060a22;
+  box-shadow: 0 .6em 1.4em #001a18a8, 0 0 1.6em #00ffc957;
+  transition: transform .35s cubic-bezier(.2,.85,.25,1.4), box-shadow .35s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#c7-portal *, #c7-portal::before, #c7-portal::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+#c7-portal .c7-rift, #c7-portal .c7-rift::before,
+#c7-portal .c7-rift::after, #c7-portal .c7-sky,
+#c7-portal .c7-sky::before, #c7-portal .c7-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+#c7-portal .c7-rift {
+  overflow: hidden;
+  background: #95ffe2;
+  outline: 1px solid #fcffda;
+  box-shadow: 0 0 .35em #6affdf, 0 0 1.15em #05f8cc80;
+}
+#c7-portal .c7-rift::before {
+  inset: auto;
+  width: 17em;
+  height: 17em;
+  left: calc(50% - 8.5em);
+  top: calc(50% - 8.5em);
+  background: conic-gradient(#faffcb, #42ffc9 9%, #008bbc 16%, #8afaff 23%,
+    #6942ff 31%, #ec8dff 40%, #fff7c3 47%, #26ffc2 56%, #008fae 66%,
+    #76fff6 73%, #b284ff 83%, #4351ff 88%, #faffcb);
+  animation: c7-revolve 11s linear infinite;
+}
+#c7-portal .c7-rift::after {
+  inset: .17em;
+  background:
+    radial-gradient(ellipse at 50% 53%, #050d23 14%, #101542e0 49%, transparent 85%),
+    linear-gradient(129deg, #08df8a, #14225b 28%, #211665 62%, #945bee 89%);
+  box-shadow: inset 0 0 .33em .06em #b8fff0, inset 0 0 1.25em .08em #00dcce70;
+}
+#c7-portal .c7-sky {
+  inset: .32em;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 58% 39% at 78% 85%, #b056ff66,transparent),
+    radial-gradient(ellipse 49% 40% at 21% 13%, #1affe984,transparent);
+}
+#c7-portal .c7-sky::before {
+  width: .095em;
+  height: .095em;
+  inset: 0 auto auto 0;
+  color: #ecfff2;
+  box-shadow: 1.7em 1.5em, 2.2em 3.25em, 3.4em 1.2em, 3.8em 4.3em,
+    4.1em .55em, 4.8em 3.64em, 5.4em 1.1em, 6.3em .8em, 7em 4.2em,
+    8.3em .8em, 8.9em 3.69em, 9.4em 4.3em, 9.9em .59em, 11em 1.2em,
+    12.6em 3.33em, 12.2em .9em, 13em 1.44em, 13.62em 2.58em,
+    7.5em .42em .23em .06em #4cfff3, 10.7em 3.88em .15em .05em #d4aeff;
+  animation: c7-starlight 3.8s ease-in-out infinite alternate;
+}
+#c7-portal .c7-sky::after {
+  inset: .24em .38em;
+  border-top: 1px solid #b2fff69e;
+  border-bottom: 1px solid #fdbfffbb;
+  transform: rotate(-5deg);
+  box-shadow: 0 -.1em .42em #08d6cf77, 0 .1em .38em #bd4dff8c;
+}
+#c7-portal .c7-label {
+  z-index: 2;
+  font: 900 1.02em/1 "Orbitron", "Arial Black", sans-serif;
+  letter-spacing: .115em;
+  padding-left: .115em;
+  white-space: nowrap;
+  color: #f5fff7;
+  text-shadow: 0 2px 3px #000d25, 0 0 .68em #7cdaf887;
+}
+#c7-portal .c7-label::before, #c7-portal .c7-label::after {
+  content: "";
+  position: absolute;
+  width: .8em;
+  height: 1.03em;
+  left: calc(50% - .4em);
+  top: .36em;
+  background: #fffed5;
+  clip-path: polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);
+}
+#c7-portal .c7-label::after { top: auto; bottom: .35em; scale: .75 }
+#c7-portal .c7-vine {
+  position: absolute;
+  width: 6.5em;
+  height: 5.6em;
+  left: -.42em;
+  top: -.16em;
+  border: .14em solid #b3bc69;
+  border-right-color: transparent;
+  border-radius: 86% 17% 12% 66% / 58% 15% 4% 62%;
+  transform: rotate(-9deg);
+  filter: drop-shadow(.035em .11em .09em #031607be);
+  transition: transform .48s ease-out;
+}
+#c7-portal .c7-vine.c7-east {
+  left: auto;
+  right: -.42em;
+  top: .08em;
+  scale: -1 -1;
+}
+/* Fireflies outside the two winding stems. */
+#c7-portal .c7-vine::after {
+  content:"";
+  position:absolute;
+  width:.16em;
+  height:.16em;
+  top:1em;
+  left:.05em;
+  border-radius:50%;
+  color:#fffca3;
+  background:currentColor;
+  box-shadow:0 0 .35em .08em #ffed67, 2em -1.25em .01em -.02em, 2em -1.25em .32em .06em #fff876bb, .24em 3.9em .04em, .24em 3.9em .34em .08em #ffea61b3;
+  animation:c7-starlight 2.6s ease-in-out infinite alternate;
+}
+#c7-portal .c7-vine i {
+  position: absolute;
+  display: block;
+  width: 1.6em;
+  height: .85em;
+  border-radius: 99% 0 94% 0;
+  transform-origin: 0 100%;
+  transform: rotate(var(--turn)) scale(var(--size,1));
+  background:
+    linear-gradient(152deg,transparent 46%,#d8ff8999 49%,#093e24aa 52%,transparent 57%),
+    repeating-linear-gradient(18deg,transparent 0 16%,#fff7a03d 18%,transparent 21%),
+    radial-gradient(ellipse at 72% 26%,#c0ed68,#55a839 43%,#145a32 79%);
+  box-shadow: inset 0 .055em .06em #f4ff8377;
+}
+#c7-portal .c7-vine i:nth-child(1){left:80%;top:-17%;--turn:4deg;--size:.63}
+#c7-portal .c7-vine i:nth-child(2){left:60%;top:-14%;--turn:-14deg;--size:.86}
+#c7-portal .c7-vine i:nth-child(3){left:49%;top:-10%;--turn:42deg;--size:.72}
+#c7-portal .c7-vine i:nth-child(4){left:32%;top:-4%;--turn:225deg;--size:1.05}
+#c7-portal .c7-vine i:nth-child(5){left:18%;top:5%;--turn:7deg}
+#c7-portal .c7-vine i:nth-child(6){left:8%;top:17%;--turn:260deg;--size:.95}
+#c7-portal .c7-vine i:nth-child(7){left:2%;top:32%;--turn:-13deg;--size:.96}
+#c7-portal .c7-vine i:nth-child(8){left:1%;top:38%;--turn:176deg;--size:.84}
+#c7-portal .c7-vine i:nth-child(9){left:6%;top:55%;--turn:27deg;--size:1.12}
+#c7-portal .c7-vine i:nth-child(10){left:18%;top:67%;--turn:145deg}
+#c7-portal .c7-vine i:nth-child(11){left:28%;top:77%;--turn:91deg;--size:.83}
+#c7-portal .c7-vine i:nth-child(12){left:46%;top:83%;--turn:26deg;--size:.83}
+#c7-portal .c7-vine i:nth-child(13){left:67%;top:85%;--turn:57deg;--size:.62}
+#c7-portal .c7-vine i:nth-child(3n){filter:hue-rotate(26deg) brightness(.87)}
+#c7-portal .c7-vine i:nth-child(4n){filter:hue-rotate(-11deg)}
+#c7-portal:is(:hover,:focus-visible) {
+  transform: translateY(-.22em) scale(1.045);
+  box-shadow: 0 .7em 1.6em #03121b80,0 0 2.1em #00ffc480,0 0 3.5em #723aff52;
+}
+#c7-portal:is(:hover,:focus-visible) .c7-vine { transform: translateX(-.22em) rotate(-13deg) }
+#c7-portal:is(:hover,:focus-visible) .c7-sky { filter: brightness(1.45) }
+#c7-portal:focus-visible { outline: .16em solid #ffeab4; outline-offset: .65em }
+#c7-portal:active { transform:scale(.96) }
+@keyframes c7-revolve { to {transform:rotate(1turn)} }
+@keyframes c7-starlight { from {opacity:.55; transform:translateY(.14em)} to {opacity:1; transform:translateY(-.14em)} }
+@media (max-width:540px), (max-height:500px) {
+  #c7-portal {font-size:clamp(8.5px,2.58vw,11px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #c7-portal, #c7-portal .c7-vine {transition:none}
+  #c7-portal .c7-rift::before, #c7-portal .c7-sky::before, #c7-portal .c7-vine::after {animation:none}
+  #c7-portal:is(:hover,:focus-visible,:active) {transform:none}
+  #c7-portal:is(:hover,:focus-visible) .c7-vine {transform:rotate(-9deg)}
+}
+</style>
 </head>
 
 <body>
@@ -103,6 +292,13 @@
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="script.js"></script>
 
+<a id="c7-portal" href="./v2/index.html" aria-label="Version 2 — open the new CODE7X portfolio">
+  <span class="c7-rift" aria-hidden="true"></span>
+  <span class="c7-sky" aria-hidden="true"></span>
+  <span class="c7-label">VERSION 2</span>
+  <span class="c7-vine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="c7-vine c7-east" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</a>
 </body>
 
 </html>

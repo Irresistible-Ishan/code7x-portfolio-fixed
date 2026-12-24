@@ -40,91 +40,109 @@
   <div id="falling-container-pages"></div>
 <div id="matrix-grid-container"></div>
 
-  <main class="projects-wrapper">
-    <div class="projects-grid">
-      <article class="project-card">
-        <div class="project-carousel">
-          <button class="carousel-btn prev">&#10094;</button>
-          <div class="carousel-track">
-            <img src="solarpunk2.jpg" class="carousel-img active" alt="Project View 1">
-            <img src="solarpunk3.jpg" class="carousel-img" alt="Project View 2">
-          </div>
-          <button class="carousel-btn next">&#10095;</button>
-        </div>
-        <div class="project-content">
-          <div class="project-badge">placeholder</div>
-          <h2 class="project-title">placeholder</h2>
-          <p class="project-kanji">神経回路網</p>
-          <p class="project-desc">
-            placeholderplaceholderplaceholderplaceholderplaceholderplaceholderplaceholderplaceholder
-          </p>
-          <div class="project-tags">
-            <span>Python</span>
-            <span>PyTorch</span>
-            <span>Three.js</span>
-          </div>
-          <div class="project-actions">
-            <a href="#" class="disco-button-sm">Demo</a>
-            <a href="#" class="retro-link">[ SOURCE ]</a>
-          </div>
-        </div>
-      </article>
-      <article class="project-card">
-        <div class="project-carousel">
-          <button class="carousel-btn prev">&#10094;</button>
-          <div class="carousel-track">
-            <img src="solarpunk4.jpg" class="carousel-img active" alt="Project View 1">
-            <img src="solarpunk5.jpg" class="carousel-img" alt="Project View 2">
-          </div>
-          <button class="carousel-btn next">&#10095;</button>
-        </div>
-        <div class="project-content">
-          <div class="project-badge">placeholder</div>
-          <h2 class="project-title">placeholder</h2>
-          <p class="project-kanji">強化学習</p>
-          <p class="project-desc">
-            placeholderplaceholderplaceholderplaceholderplaceholderplaceholderplaceholder
-          </p>
-          <div class="project-tags">
-            <span>Python</span>
-            <span>Data Extraction</span>
-            <span>HTML</span>
-          </div>
-          <div class="project-actions">
-            <a href="#" class="disco-button-sm">Demo</a>
-            <a href="#" class="retro-link">[ SOURCE ]</a>
-          </div>
-        </div>
-      </article>
-      <article class="project-card">
-        <div class="project-carousel">
-          <button class="carousel-btn prev">&#10094;</button>
-          <div class="carousel-track">
-            <img src="solarpunk6.jpg" class="carousel-img active" alt="Project View 1">
-            <img src="solarpunk7.jpg" class="carousel-img" alt="Project View 2">
-          </div>
-          <button class="carousel-btn next">&#10095;</button>
-        </div>
-        <div class="project-content">
-          <div class="project-badge">placeholder</div>
-          <h2 class="project-title">placeholder</h2>
-          <p class="project-kanji">タイムカプセル</p>
-          <p class="project-desc">
-            placeholderplaceholderplaceholderplaceholderplaceholderplaceholderplaceholder
-          </p>
-          <div class="project-tags">
-            <span>Web</span>
-            <span>Physics</span>
-            <span>Archive</span>
-          </div>
-          <div class="project-actions">
-            <a href="#" class="disco-button-sm">Enter</a>
-            <a href="#" class="retro-link">[ SOURCE ]</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </main>
+<main class="projects-wrapper">
+  <div class="projects-grid">
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">MIC workshop</div>
+        <h2 class="project-title">FormulAI</h2>
+        <p class="project-desc">A racing environment where an agent learns when to brake, steer and accelerate. I developed the training environment and led the TechnoVIT 2026 workshop for 120+ students. We used a bicycle model for the car, trained a PPO policy and examined how rewards for progress, alignment and speed affect driving.</p>
+        <div class="project-tags"><span>Gymnasium</span> <span>PPO</span> <span>Python</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/gymnasium-PPO-formulaOne-RL-MIC">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Public repository</div>
+        <h2 class="project-title">NPC AI middleware</h2>
+        <p class="project-desc">A local model gives game characters different memories, inventories and ways of acting. I prototyped the runtime in a Discord world. Each character keeps a persona and short-term conversation history, and can use structured actions to pay another character or save a memory. The Unity integration is in development.</p>
+        <div class="project-tags"><span>Python</span> <span>Qwen</span> <span>Unity</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/NPC-AI-Middleware">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Public repository</div>
+        <h2 class="project-title">Distributed rate limiter</h2>
+        <p class="project-desc">A gateway that shares a request budget across concurrent workers. The reverse proxy checks a token bucket before it forwards traffic. I combined refill and consumption into one atomic Redis operation so two workers cannot spend the same token. The gateway returns HTTP 429 when the budget is exhausted.</p>
+        <div class="project-tags"><span>Go</span> <span>Redis</span> <span>Lua</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/redis-rate-limit-reverse-proxy">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">MIC · Private source</div>
+        <h2 class="project-title">Academic assistant</h2>
+        <p class="project-desc">A team assistant for more than 850 past exam papers across 170 courses. I built the router and its second-pass judge to decide when to summarise, generate a quiz or answer a question. I also built OCR processing for scanned material and contributed to the retrieval pipeline.</p>
+        <div class="project-tags"><span>RAG</span> <span>OpenCV</span> <span>Tesseract</span></div>
+        
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Club Expo · Team</div>
+        <h2 class="project-title">SpellMaster</h2>
+        <p class="project-desc">Hand signs become game controls through a 72-dimensional gesture representation. I implemented gesture recognition for our Club Expo game. The detector compares landmarks, fingertip distances and finger spread with recorded examples using cosine similarity.</p>
+        <div class="project-tags"><span>Python</span> <span>MediaPipe</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/Club-Expo-Spell-Masters">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Public repository</div>
+        <h2 class="project-title">Digital cube</h2>
+        <p class="project-desc">A compact cube engine with 18 moves and a Python interface for experiments. I replaced a string-based representation with six arrays of nine integers in C. Python calls the compiled engine through ctypes. The deterministic simulator is the first step toward a solver using hindsight experience replay. The solver is still planned.</p>
+        <div class="project-tags"><span>C</span> <span>Python</span> <span>ctypes</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/digital-rubixcube-simulation">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Public repository</div>
+        <h2 class="project-title">Knowledge assistant</h2>
+        <p class="project-desc">Document search and question answering for my Lunorsoft interview project. I split documents into chunks and stored their embeddings in a local FAISS index. A separate query step retrieves passages for a model to use in its answer. This was my recruitment assignment, separate from the company’s internal products.</p>
+        <div class="project-tags"><span>LlamaIndex</span> <span>FAISS</span> <span>Python</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/AI-Knowledge-Assistant-RAG-LUNORSOFT-PVT-LTD">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Public repository</div>
+        <h2 class="project-title">Claire</h2>
+        <p class="project-desc">A Minecraft companion that connects natural language to in-game actions. I connected dialogue to the same commands the bot already understood. It can follow a player, find trees and manage inventory. Separating the language layer let me test the game actions independently.</p>
+        <div class="project-tags"><span>Node.js</span> <span>Mineflayer</span> <span>Gemini</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/Claire-Minecraft-BOT-nodejs">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Local prototype</div>
+        <h2 class="project-title">AirMouse</h2>
+        <p class="project-desc">A camera-based pointer with pinch controls for dragging, clicking and scrolling. The prototype maps a smaller region of the webcam frame to the whole display. An exponential moving average reduces jitter. In scroll mode, cursor movement pauses so the page stays under the pointer.</p>
+        <div class="project-tags"><span>OpenCV</span> <span>MediaPipe</span> <span>Python</span></div>
+        
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">Team prototype</div>
+        <h2 class="project-title">IntelliCure</h2>
+        <p class="project-desc">A student smart-glove prototype connecting pulse and temperature sensors to a web interface. Our multidisciplinary team explored how a wearable could collect readings and transmit them over Wi-Fi. The project combines an Arduino sensor sketch with a Python application. It is an engineering prototype.</p>
+        <div class="project-tags"><span>Arduino</span> <span>WiFi</span> <span>Python</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/IntelliCure-AI_SmartGlove_Health_Ecosystem">[ SOURCE ]</a></div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-content">
+        <div class="project-badge">MIC · Team</div>
+        <h2 class="project-title">Murder Mystery</h2>
+        <p class="project-desc">A collaborative mystery game presented to more than 200 participants at Pre-TechnoVIT. I contributed to the AI backend for the 2025 event. The club also demonstrated the game at four Club Expo showcases.</p>
+        <div class="project-tags"><span>AI backend</span> <span>Interactive fiction</span></div>
+        <div class="project-actions"><a class="retro-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Irresistible-Ishan/murder-mystery-MIC-TechnoVIT-AIML-workshop">[ SOURCE ]</a></div>
+      </div>
+    </article>
+  </div>
+</main>
 <script src="script-pages.js"></script>
 </body>
 </html>
