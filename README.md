@@ -3,6 +3,9 @@
 
 This is a portfolio which is a mix of blog and a resume , its more like a personalised informal extended resume + blog
 
+the v1 is hand coded by me but its incomplete - human written
+the v2 is the vibecoded alternative until the v1 is finished - machine written by astra 6.3 guided by me
+
 ## status : 
 
 currently focussing on :
