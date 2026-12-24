@@ -84,6 +84,15 @@ aside .links{gap:.8em}
 .article{max-width:42em;margin:auto;font-size:clamp(16px,1.24vw,22px)}
 .article .label{margin-top:2em}
 #sheet .article p{line-height:1.75;margin-bottom:1.3em}
+.oss-intro{max-width:49em;margin-bottom:1.1em}
+#sheet .oss-card h3{font-size:clamp(18px,1.38vw,26px);line-height:1.2;letter-spacing:-.03em;margin:.15em 0 .55em}
+.oss-card .row{margin-bottom:.75em}
+.oss-card .row svg{width:1.9em;height:1.9em}
+.oss-project{display:inline-flex;align-items:center;gap:.55em;font:600 var(--small)/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.oss-status{font:600 var(--small)/1.25 var(--mono);letter-spacing:.04em;padding:.35em .7em;border-radius:99px;border:1px solid;text-transform:uppercase;white-space:nowrap}
+.oss-status.is-merged{color:#36551a;background:#e8f1d7;border-color:#b4c995}
+.oss-status.is-open{color:#7b4a12;background:#fbf1dc;border-color:#ddbe7f}
+#sheet .oss-card p{font-size:clamp(14px,.95vw,17px);line-height:1.55;margin:0 0 1.1em}
 dialog{width:min(600px,93vw);border:1px solid white;border-radius:20px;background:#fbfcf8;color:var(--ink);padding:0;box-shadow:0 18px 90px #10231844;max-height:92dvh}
 dialog:has(.paper){width:min(1000px,95vw)}
 dialog::backdrop{background:#101e19a3}

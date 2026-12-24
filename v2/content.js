@@ -43,6 +43,58 @@ const references = [
   { id:'sv', type:'Repository', title:'Supervision', author:'Roboflow', note:'Computer vision utilities I contributed to, including a fix for malformed hex colours and the matching reference docs.', url:'https://github.com/roboflow/supervision' },
 ];
 
+const oss = [
+  {
+    project: 'Roboflow Supervision', note: 'Roboflow · 52k★', icon: 'gesture',
+    status: 'merged', date: 'Nov 2026', pr: 3108,
+    title: 'Reject multiple leading hashes in Color.from_hex',
+    url: 'https://github.com/roboflow/supervision/pull/3108',
+    summary: 'Color.from_hex accepted strings like "##ff00ff" while hex_to_rgba and is_valid_hex rejected them. Replaced lstrip with removeprefix, added parametrized regression tests, and verified the full 9,262-test suite. The fix shipped in supervision 0.33.0.'
+  },
+  {
+    project: 'Roboflow Supervision', note: 'Roboflow · 52k★', icon: 'gesture',
+    status: 'merged', date: 'Nov 2026', pr: 3106,
+    title: 'Document hex color helpers in draw utils',
+    url: 'https://github.com/roboflow/supervision/pull/3106',
+    summary: 'Documented hex_to_rgba, rgba_to_hex, and is_valid_hex in the draw utilities guide so the public colour helpers are easy to find.'
+  },
+  {
+    project: 'MuJoCo Playground', note: 'Google DeepMind · 2.4k★', icon: 'agents',
+    status: 'open', date: 'Dec 2026', pr: 404,
+    title: 'Handle malformed port and camera configs gracefully',
+    url: 'https://github.com/google-deepmind/mujoco_playground/pull/404',
+    summary: 'Hardened SO-101 real-robot setup against corrupt or non-object JSON port and camera configs: malformed files are backed up and regenerated with a warning, and invalid shapes raise clear resolution errors instead of crashing. Added 4 regression tests. Awaiting maintainer review.'
+  },
+  {
+    project: 'Arduino Flasher CLI', note: 'Official Arduino repository', icon: 'chip',
+    status: 'merged', date: 'Dec 2026', pr: 121,
+    title: 'Link Flasher CLI to the official App Lab docs',
+    url: 'https://github.com/arduino/arduino-flasher-cli/pull/121',
+    summary: 'Replaced duplicated flashing instructions in the README with a direct link to the official App Lab documentation section, removing a redundant guide maintainers would have to keep in sync. Reviewed and approved by an Arduino maintainer.'
+  },
+  {
+    project: 'Stable Diffusion WebUI Forge', note: 'Neo · 2k★', icon: 'cube',
+    status: 'merged', date: 'Nov 2026', pr: 1611,
+    title: 'Fix missing return in get_attn_precision',
+    url: 'https://github.com/Haoming02/sd-webui-forge-classic/pull/1611',
+    summary: 'Restored FP16→FP32 attention upcasting on the basic attention fallback by fixing a missing return, covering macOS ≥14.5 auto-upcast and --force-upcast-attention.'
+  },
+  {
+    project: 'Stable Diffusion WebUI Forge', note: 'Neo · 2k★', icon: 'cube',
+    status: 'merged', date: 'Nov 2026', pr: 1612,
+    title: 'Remove duplicate process_before_every_sampling',
+    url: 'https://github.com/Haoming02/sd-webui-forge-classic/pull/1612',
+    summary: 'Removed a duplicate process_before_every_sampling definition that shadowed the ordered implementation, restoring extension callback ordering for the sampling hook.'
+  },
+  {
+    project: 'Stable Diffusion WebUI Forge', note: 'Neo · 2k★', icon: 'cube',
+    status: 'merged', date: 'Nov 2026', pr: 1673,
+    title: 'Guard Extensions worker pool against zero workers',
+    url: 'https://github.com/Haoming02/sd-webui-forge-classic/pull/1673',
+    summary: 'Guarded the Extensions update thread pool against a zero or unknown worker count, preventing a ThreadPoolExecutor crash on single-core systems.'
+  }
+];
+
 // Set repo only when there is a public repository. Otherwise the card displays its status and project notes.
 const projects = [
   { title:'FormulAI', repo:'gymnasium-PPO-formulaOne-RL-MIC', type:'Simulation', status:'MIC workshop', tools:'Gymnasium · PPO · Python', icon:'track',

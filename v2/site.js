@@ -7,7 +7,7 @@ const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;'
 const ext = (url,name) => '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+' <span aria-hidden="true">↗</span></a>';
 const title = (eyebrow,name) => '<div class="label">'+eyebrow+'</div><h2>'+name+'</h2>';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const labels = {home:'Home',projects:'Projects',info:'Info & contact',blog:'Blog',research:'Research'};
+const labels = {home:'Home',projects:'Projects',info:'Info & contact',oss:'Open source',blog:'Blog',research:'Research'};
 let page = '', filter = 'All', q = '', scheduled = false;
 const pref = 'code7x.favorite-sources';
 let choices = {};
@@ -19,7 +19,8 @@ const icons = {
  agents:'M6 10h20v17H6ZM16 10V4M13 4h6M2 15v6M30 15v6M12 16v2M20 16v2M13 22h6',
  gesture:'M7 17l-2-3Q1 12 2 16l8 12h13q4-4 4-9V9q-2-4-4 0v6-10q-2-4-4 0v9V3q-2-4-4 0v11-8q-2-4-4 0v13Z',
  docs:'M5 8h15v21H5ZM11 8V3h16v20h-7M9 14h7M9 19h7M9 24h4',
- gateway:'M4 5h24v8H4ZM4 19h24v8H4ZM9 9h1M9 23h1M20 9h4M20 23h4M16 13v6'
+ gateway:'M4 5h24v8H4ZM4 19h24v8H4ZM9 9h1M9 23h1M20 9h4M20 23h4M16 13v6',
+ chip:'M10 10h12v12H10ZM16 6v4M16 22v4M6 16h4M22 16h4M13 13h6v6h-6Z'
 };
 const symbol = id => '<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[id]+'"/></svg>';
 function info(){
@@ -57,6 +58,20 @@ function blog(){
  return title('Notes from my projects','Blog')+'<div class="posts">'+posts.map((p,i)=>
  '<a class="post" href="#blog/'+encodeURIComponent(p.id)+'"><small>'+esc(p.topic)+'</small><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p><span aria-hidden="true">↗</span></a>').join('')+'</div>';
 }
+function openSource(){
+ const merged = oss.filter(p=>p.status==='merged').length;
+ const open = oss.length-merged;
+ return title('Pull requests & upstream fixes','Open source')+
+ '<p class="oss-intro">I contribute small, focused fixes to the open-source tools I use. These are the pull requests I have authored so far; merged fixes ship in the projects’ releases, and one is awaiting maintainer review.</p>'+
+ '<div class="result">'+oss.length+' pull requests · '+merged+' merged'+(open?' · '+open+' open':'')+'</div>'+
+ '<div class="tiles">'+oss.map(x=>{
+  const isMerged = x.status==='merged';
+  return '<article class="tile oss-card"><div class="row"><span class="oss-project">'+symbol(x.icon)+esc(x.project)+'</span><span class="oss-status '+(isMerged?'is-merged':'is-open')+'">'+(isMerged?'Merged':'Open')+'</span></div>'+
+  '<h3>'+ext(x.url,x.title)+'</h3>'+
+  '<p>'+esc(x.summary)+'</p>'+
+  '<footer><small>'+esc(x.note)+' · '+esc(x.date)+'</small>'+ext(x.url,'PR #'+x.pr)+'</footer></article>';
+ }).join('')+'</div>';
+}
 function article(p){
  return '<article class="article"><a href="#blog">← All posts</a>'+title(esc(p.topic),esc(p.title))+p.paragraphs.map(t=>'<p>'+esc(t)+'</p>').join('')+'<a href="#projects">Browse projects ↗</a></article>';
 }
@@ -84,6 +99,7 @@ function drawRoute(){
  if(page==='projects')html=title('Engineering & experiments','Projects')+controls(['All','AI','Systems','Simulation','Vision']);
  if(page==='research')html=title('Papers & repositories','Research shelf')+'<p class="intro">Sources behind my projects. Star a reference to keep it at the top on this device.</p>'+controls(['All','Pinned','Paper','Repository']);
  if(page==='info')html=info();
+ if(page==='oss')html=openSource();
  if(page==='blog'){
    const p=posts.find(x=>encodeURIComponent(x.id)===slug);
    html=p?article(p):blog();
